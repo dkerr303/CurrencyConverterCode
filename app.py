@@ -2,7 +2,7 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# Very simple, hard‑coded exchange rates
+# Very simple, hard-coded exchange rates
 RATES = {
     "USD": {"GBP": 0.79, "EUR": 0.92},
     "GBP": {"USD": 1.27, "EUR": 1.16},
@@ -18,15 +18,13 @@ def index():
         from_currency = request.form.get("from_currency")
         to_currency = request.form.get("to_currency")
 
-       
-        # Convert entered amount to float .
-        amount = float(amount) 
-	
-	# Convert currency
-        rate = RATES[from_currency][to_currency]
-        result = amount * rate
+        try:
+            amount = float(amount)
+            rate = RATES[from_currency][to_currency]
+            result = amount * rate
+        except (ValueError, KeyError, TypeError):
+            result = "Invalid input"
 
-	# Return result	
     return render_template("index.html", result=result)
 
 if __name__ == "__main__":
